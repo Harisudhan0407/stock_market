@@ -1,0 +1,76 @@
+{% extends "layout.html" %}
+
+{% block title %}FinAnalytics | Historical Data{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center mb-4">
+        <h1>Historical Analytics</h1>
+        <p class="text-muted">Analyze past market performance and trends over custom date ranges</p>
+    </div>
+
+    <div class="glass-panel mb-4" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+        <form id="history-form" style="display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 1rem; align-items: end;">
+            <div>
+                <label class="info-card-title" style="display: block; margin-bottom: 0.5rem;">Ticker Symbol</label>
+                <div class="input-group">
+                    <input type="text" id="symbol-input" class="input-field" placeholder="AAPL" style="padding-left: 1rem;" required autocomplete="off" style="text-transform: uppercase;">
+                </div>
+            </div>
+            <div>
+                <label class="info-card-title" style="display: block; margin-bottom: 0.5rem;">Start Date</label>
+                <input type="date" id="start-date" class="input-field" required>
+            </div>
+            <div>
+                <label class="info-card-title" style="display: block; margin-bottom: 0.5rem;">End Date</label>
+                <input type="date" id="end-date" class="input-field" required>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary" style="height: 48px;">Analyze</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="loader" class="loader-container">
+        <div class="loader"></div>
+    </div>
+
+    <div id="error-message" class="error-message"></div>
+
+    <div id="result-container">
+        <!-- Interactive Chart Area -->
+        <div class="glass-panel mb-4" style="height: 400px; position: relative;">
+            <canvas id="historyChart"></canvas>
+        </div>
+
+        <!-- Data Table -->
+        <div class="glass-panel" style="overflow-x: auto; padding: 0;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead style="background: rgba(0,0,0,0.2);">
+                    <tr>
+                        <th style="padding: 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-weight: 500;">Date</th>
+                        <th style="padding: 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-weight: 500;">Open</th>
+                        <th style="padding: 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-weight: 500;">Close</th>
+                        <th style="padding: 1rem; border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-weight: 500;">Volume</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table-body">
+                    <!-- Data injected via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set default dates for convenience
+    document.addEventListener('DOMContentLoaded', () => {
+        const today = new Date();
+        const lastMonth = new Date(today);
+        lastMonth.setMonth(today.getMonth() - 1);
+        
+        document.getElementById('end-date').valueAsDate = today;
+        document.getElementById('start-date').valueAsDate = lastMonth;
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block title %}FinAnalytics | Live Stock Data{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center mb-4">
+        <h1>Live Market Data</h1>
+        <p class="text-muted">Retrieve real-time quotes and intraday metrics</p>
+    </div>
+
+    <div style="display: flex; justify-content: center;">
+        <form id="stock-form" class="search-form">
+            <div class="input-group">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="symbol-input" class="input-field" placeholder="Enter Ticker Symbol..." required autocomplete="off" style="text-transform: uppercase;">
+            </div>
+            <button type="submit" class="btn btn-primary">Get Quote</button>
+        </form>
+    </div>
+
+    <div id="loader" class="loader-container">
+        <div class="loader"></div>
+    </div>
+
+    <div id="error-message" class="error-message"></div>
+
+    <div id="result-container">
+        <div class="text-center mb-4">
+            <h2 id="ticker-display" style="font-size: 3rem; margin-bottom: 0;"></h2>
+            <span id="stock-market" style="color: var(--text-muted); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em;"></span>
+        </div>
+
+        <div class="card-grid">
+            <div class="info-card">
+                <div class="info-card-title">Current Price</div>
+                <div id="stock-price" class="info-card-value" style="font-size: 2.5rem;"></div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Today's Change</div>
+                <div id="stock-change" class="info-card-value"></div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Day High</div>
+                <div id="stock-high" class="info-card-value"></div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-title">Day Low</div>
+                <div id="stock-low" class="info-card-value"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

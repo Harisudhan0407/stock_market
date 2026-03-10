@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block title %}FinAnalytics | Home{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Intelligent Stock Market Analytics</h1>
+            <p class="hero-subtitle">
+                A powerful full-stack platform providing real-time data, historical trends, and profound financial insights to guide your investment strategies.
+            </p>
+            <div style="display: flex; gap: 1rem;">
+                <a href="{{ url_for('stock') }}" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    Live Market Data
+                </a>
+                <a href="{{ url_for('company') }}" class="btn" style="background-color: var(--surface-color); border: 1px solid var(--border-color); color: var(--text-color);">
+                    Explore Companies
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-chart">
+                <!-- 3D CSS representation of an area chart in space -->
+                <svg width="200" height="150" viewBox="0 0 200 150" fill="none">
+                    <path d="M0 150L20 120L60 130L100 80L140 100L200 30L200 150Z" fill="url(#grad)" opacity="0.6"/>
+                    <path d="M0 150L20 120L60 130L100 80L140 100L200 30" stroke="#3b82f6" stroke-width="3"/>
+                    <defs>
+                        <linearGradient id="grad" x1="100" y1="30" x2="100" y2="150" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#3b82f6"/>
+                            <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+    </section>
+    
+    <section style="margin-top: 6rem;">
+        <h2 class="text-center mb-4">Platform Capabilities</h2>
+        <div class="card-grid">
+            <div class="info-card">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" class="mb-2">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <h3>Company Profiles</h3>
+                <p class="text-muted">Comprehensive overviews including executive officers, industry categorizations, and detailed business summaries.</p>
+            </div>
+            <div class="info-card">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" class="mb-2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <h3>Real-Time Metrics</h3>
+                <p class="text-muted">Instant access to live stock prices, daily highs and lows, and percentage trends updated continually.</p>
+            </div>
+            <div class="info-card">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)" stroke-width="2" class="mb-2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <h3>Advanced Analytics</h3>
+                <p class="text-muted">Statistical calculations including historical averages, volatility metrics, and trend directions generated through pandas.</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

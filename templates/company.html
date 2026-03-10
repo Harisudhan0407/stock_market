@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block title %}FinAnalytics | Company Profile{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center mb-4">
+        <h1>Company Information</h1>
+        <p class="text-muted">Search for a company by its stock ticker symbol (e.g., AAPL, MSFT, GOOGL)</p>
+    </div>
+
+    <div style="display: flex; justify-content: center;">
+        <form id="company-form" class="search-form">
+            <div class="input-group">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="symbol-input" class="input-field" placeholder="Enter Ticker Symbol..." required autocomplete="off" style="text-transform: uppercase;">
+            </div>
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+    </div>
+
+    <div id="loader" class="loader-container">
+        <div class="loader"></div>
+    </div>
+
+    <div id="error-message" class="error-message"></div>
+
+    <div id="result-container">
+        <div class="glass-panel text-center">
+            <h2 id="company-name" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></h2>
+            <div style="display: inline-flex; gap: 1rem; color: var(--text-muted); margin-bottom: 2rem;">
+                <span id="company-sector" style="padding: 0.25rem 0.75rem; background: rgba(255,255,255,0.05); border-radius: 1rem; font-size: 0.875rem;"></span>
+                <span id="company-industry" style="padding: 0.25rem 0.75rem; background: rgba(255,255,255,0.05); border-radius: 1rem; font-size: 0.875rem;"></span>
+            </div>
+            
+            <div style="text-align: left; margin-bottom: 2rem;">
+                <h3>Business Summary</h3>
+                <p id="company-summary" style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;"></p>
+            </div>
+
+            <div style="text-align: left;">
+                <h3>Key Officers</h3>
+                <ul id="company-officers" style="list-style-type: none; padding-left: 0; color: var(--text-muted); font-size: 0.95rem;">
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
